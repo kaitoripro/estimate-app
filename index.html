@@ -217,7 +217,7 @@
             text-align: center;
             width: 50px;
         }
-        
+
         .amount-input {
             width: 100%;
             text-align: right;
@@ -301,7 +301,7 @@
     <div class="no-print">
         <button class="btn-print" onclick="window.print()">🖨️ 印刷 / PDFとして保存</button>
         <p>※必要項目と金額を入力し、上のボタンを押してください。</p>
-        
+
         <!-- 担当者登録・呼び出し機能エリア -->
         <div class="profile-manager">
             <span style="font-weight: bold; color: var(--primary-color);">👤 担当者呼出：</span>
@@ -319,24 +319,24 @@
         <div class="header">
             <div class="header-left">
                 <h1 class="title">物件購入見積書</h1>
-                
+
                 <div class="client-info">
                     <input type="text" class="input-transparent" placeholder="お客様名">
                     <span>様</span>
                 </div>
-                
+
                 <p style="margin-bottom: 20px;">下記の通り、御見積申し上げます。</p>
-                
+
                 <div>
                     <span style="font-size: 12px;">物件名・所在地：</span><br>
                     <input type="text" class="input-transparent" placeholder="例：東京都◯◯区◯◯ 1-2-3">
                 </div>
             </div>
-            
+
             <div class="header-right company-info">
                 <!-- ロゴ画像 -->
                 <img src="images.jpeg" alt="AlbaLink Logo" class="logo"><br>
-                
+
                 <div class="company-info-inner">
                     <div style="text-align: right; margin-bottom: 8px;">
                         <input type="date" class="input-transparent" style="width: auto; text-align: right; font-size: 13px;" id="currentDate">
@@ -372,19 +372,19 @@
                     <td><input type="text" class="input-transparent" value="売買代金"></td>
                     <td><input type="text" class="input-transparent" placeholder="物件価格"></td>
                     <td class="amount-col"><input type="number" class="amount-input" value="0" oninput="calculateTotal()"></td>
-                    <td class="action-col"></td>
+                    <td class="action-col"><button class="btn-remove" onclick="removeRow(this)">削除</button></td>
                 </tr>
                 <tr>
                     <td><input type="text" class="input-transparent" value="移転登記費用"></td>
                     <td><input type="text" class="input-transparent" placeholder="登録免許税・司法書士報酬等"></td>
                     <td class="amount-col"><input type="number" class="amount-input" value="0" oninput="calculateTotal()"></td>
-                    <td class="action-col"></td>
+                    <td class="action-col"><button class="btn-remove" onclick="removeRow(this)">削除</button></td>
                 </tr>
                 <tr>
                     <td><input type="text" class="input-transparent" value="固定資産税精算金"></td>
                     <td><input type="text" class="input-transparent" placeholder="引渡し日以降の精算"></td>
                     <td class="amount-col"><input type="number" class="amount-input" value="0" oninput="calculateTotal()"></td>
-                    <td class="action-col"></td>
+                    <td class="action-col"><button class="btn-remove" onclick="removeRow(this)">削除</button></td>
                 </tr>
                 <!-- 追加用の行 -->
                 <tr id="addRowTemplate" class="no-print">
@@ -436,15 +436,15 @@
         function saveProfile() {
             const name = document.getElementById('picName').value.trim();
             const tel = document.getElementById('picTel').value.trim();
-            
+
             if (!name) {
                 alert('担当者名を入力してください。');
                 return;
             }
-            
+
             profiles[name] = { tel: tel };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
-            
+
             updateProfileSelect();
             document.getElementById('profileSelect').value = name;
             alert(`担当者「${name}」の情報を登録しました。次回から選択できます。`);
@@ -456,7 +456,7 @@
                 alert('削除する担当者をリストから選択してください。');
                 return;
             }
-            
+
             if (confirm(`担当者「${name}」の登録を削除してもよろしいですか？`)) {
                 delete profiles[name];
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
@@ -503,18 +503,18 @@
         // 備考欄の自動リサイズ（スクロールバー排除版）
         function autoResize(el) {
             // 一旦高さを小さくリセットすることで、文字を消した時にも枠が縮むようにする
-            el.style.height = '100px'; 
+            el.style.height = '100px';
             // 実際の文字の高さ（scrollHeight）に合わせて枠を広げる
             el.style.height = el.scrollHeight + 'px';
         }
 
         // 読み込み時に初期化
         calculateTotal();
-        
+
         // ページ読み込み時にも一度リサイズ判定をかける
         window.addEventListener('DOMContentLoaded', () => {
             const remarksTextarea = document.querySelector('.remarks');
-            if(remarksTextarea) {
+            if (remarksTextarea) {
                 autoResize(remarksTextarea);
             }
         });
